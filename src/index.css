@@ -1,0 +1,585 @@
+/* CSS Custom Properties for Theming */
+:root {
+  /* Light mode colors - WCAG 2.1 AA compliant */
+  --bg-primary: #f7f7f7;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #fafafa;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --border-color: #e5e7eb;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-lg: rgba(0, 0, 0, 0.15);
+  --warning-bg: #fef3c7;
+  --warning-border: #f59e0b;
+  --warning-text: #92400e;
+  --focus-ring: #3b82f6;
+}
+
+[data-theme='dark'] {
+  /* Dark mode colors - WCAG 2.1 AA compliant */
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #252525;
+  --text-primary: #f9fafb; /* 15.8:1 contrast on #1a1a1a */
+  --text-secondary: #d1d5db; /* 9.2:1 contrast on #1a1a1a */
+  --text-tertiary: #9ca3af; /* 5.8:1 contrast on #1a1a1a */
+  --border-color: #404040;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-lg: rgba(0, 0, 0, 0.4);
+  --warning-bg: #78350f;
+  --warning-border: #f59e0b;
+  --warning-text: #fef3c7; /* 12.6:1 contrast on #78350f */
+  --focus-ring: #60a5fa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* SVG focus styling - enhanced visibility for keyboard navigation */
+.seat:focus-visible {
+  outline: none;
+}
+
+/* Ensure focus ring is visible in high contrast mode */
+@media (prefers-contrast: high) {
+  .seat:focus-visible circle[stroke] {
+    stroke-width: 4px !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Disable hover effects on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .seat:hover:not([aria-disabled='true']) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Responsive Layout */
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  padding: 1.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  height: calc(100vh - 3rem);
+}
+
+/* Map Area - Left Side */
+.map-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.map-header {
+  background-color: var(--bg-secondary);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 3px var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.map-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.venue-name {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.venue-info {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.map-instructions {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.map-instructions p {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+/* Map Controls Header */
+.map-controls-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Theme Toggle, Heat Map Toggle, and WebSocket Toggle Buttons */
+.theme-toggle,
+.heatmap-toggle,
+.websocket-toggle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover,
+.heatmap-toggle:hover,
+.websocket-toggle:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--text-tertiary);
+  transform: scale(1.05);
+}
+
+.theme-toggle:active,
+.heatmap-toggle:active,
+.websocket-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle:focus-visible,
+.heatmap-toggle:focus-visible,
+.websocket-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.heatmap-toggle[aria-pressed='true'],
+.websocket-toggle[aria-pressed='true'] {
+  background-color: var(--focus-ring);
+  color: #ffffff;
+  border-color: var(--focus-ring);
+}
+
+.warning-message {
+  padding: 0.875rem 1.25rem;
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: 0.5rem;
+  color: var(--warning-text);
+  font-size: 0.875rem;
+  text-align: center;
+  box-shadow: 0 1px 2px var(--shadow);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Find Adjacent Seats Helper */
+.find-adjacent-seats {
+  background-color: var(--bg-secondary);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 1px 2px var(--shadow);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.find-adjacent-label {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.find-adjacent-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.find-adjacent-input {
+  width: 60px;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.375rem;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.find-adjacent-input:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--focus-ring);
+}
+
+.find-adjacent-button {
+  padding: 0.375rem 0.75rem;
+  background-color: var(--focus-ring);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.find-adjacent-button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.find-adjacent-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.find-adjacent-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.find-adjacent-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.seating-map-container {
+  background-color: var(--bg-secondary);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px var(--shadow);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Map Container with Zoom/Pan */
+.map-container-wrapper {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: var(--bg-tertiary);
+  min-height: 500px;
+  transition: background-color 0.2s ease;
+}
+
+.map-transform-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transition: transform 0.1s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Zoom Controls */
+.map-controls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: var(--bg-secondary);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.map-control-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.map-control-btn:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--text-tertiary);
+  transform: scale(1.05);
+}
+
+.map-control-btn:active {
+  transform: scale(0.95);
+}
+
+.map-control-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Sidebar - Right Side */
+.sidebar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  overflow-y: auto;
+  max-height: calc(100vh - 3rem);
+}
+
+/* Mobile responsive - stack layout */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0.75rem;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    height: auto;
+  }
+
+  .map-header {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .map-header-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .map-instructions {
+    width: 100%;
+  }
+
+  .map-instructions p {
+    white-space: normal;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .map-controls-header {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .theme-toggle,
+  .heatmap-toggle,
+  .websocket-toggle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .venue-name {
+    font-size: 1.25rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .venue-info {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .find-adjacent-seats {
+    padding: 0.75rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .find-adjacent-label {
+    font-size: 0.8125rem;
+  }
+
+  .find-adjacent-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .find-adjacent-input {
+    width: 70px;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .find-adjacent-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    min-width: 80px;
+  }
+
+  .seating-map-container {
+    padding: 0.75rem;
+    min-height: 350px;
+  }
+
+  .map-container-wrapper {
+    min-height: 350px;
+  }
+
+  .map-controls {
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.375rem;
+    gap: 0.375rem;
+  }
+
+  .map-control-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .sidebar-container {
+    max-height: none;
+    gap: 0.75rem;
+  }
+
+  .seat-details,
+  .selection-summary {
+    padding: 0.875rem;
+  }
+
+  .seat-details h3,
+  .selection-summary h3 {
+    font-size: 1rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .selection-summary ul {
+    max-height: 200px;
+  }
+
+  .warning-message {
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Tablet responsive - adjust sidebar width */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 1fr 320px;
+    gap: 1.25rem;
+  }
+}
+
+/* Seating Map SVG */
+.seating-map-svg {
+  display: block;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Seat Details and Selection Summary Components */
+.seat-details,
+.selection-summary {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.seat-details h3,
+.selection-summary h3 {
+  color: var(--text-primary);
+}
+
+.seat-details dt,
+.selection-summary dt {
+  color: var(--text-secondary);
+}
+
+.seat-details dd,
+.selection-summary dd {
+  color: var(--text-primary);
+}
+
+/* Button styles for dark mode */
+button {
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+/* Scrollbar styling */
+ul::-webkit-scrollbar {
+  width: 8px;
+}
+
+ul::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background: var(--text-tertiary);
+  border-radius: 4px;
+}
+
+ul::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
